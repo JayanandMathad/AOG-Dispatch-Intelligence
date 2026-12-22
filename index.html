@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Which warehouse delivers first? | AOG Dispatch Intelligence">
+<meta property="og:description" content="Choose a warehouse for one urgent aircraft spare, then compare four dispatch strategies across 1,200 simulated orders.">
+<meta property="og:image" content="https://jayanandmathad.github.io/AOG-Dispatch-Intelligence/apron.webp">
+<meta property="og:url" content="https://jayanandmathad.github.io/AOG-Dispatch-Intelligence/">
+<title>AOG Dispatch Intelligence | Jayanand Mathad</title>
+<meta name="description" content="Which warehouse delivers first? Try an aircraft-on-ground dispatch decision, then compare four strategies across 1,200 simulated orders.">
+<meta name="theme-color" content="#061323">
+<link rel="preload" href="apron.webp" as="image"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h6"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v13H3z M6 21V10h12v11 M6 14h12 M6 17.5h12"/></symbol>
+<symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="branch" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7 18h9M7 18c6 0 1-13 9-13"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</defs></svg>
+<div class="cover" id="top">
+<header class="wrap"><a class="brand" href="#top"><i></i><span><b>AOG</b> Dispatch Intelligence</span></a>
+<nav id="links"><a href="#decision">Dispatch</a><a href="#results">Results</a><a href="#research">Research</a>
+<a class="github" href="https://github.com/JayanandMathad/AOG-Dispatch-Intelligence" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" style="fill:currentColor;stroke:none" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.08-2.7-1.08-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.22.83 1.22.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 014.01 0c1.53-1.03 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49v2.21c0 .21.15.46.55.38A8 8 0 008 0Z"/></svg>GitHub</a>
+</nav><button id="menu" aria-label="Navigation menu" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></header>
+<div class="hero"><div class="wrap"><div class="eyebrow">Aircraft on ground &nbsp; / &nbsp; Simulation</div>
+<h1>Which warehouse<br>delivers <em>first?</em></h1>
+<p>One aircraft is grounded. Three warehouses have the spare. You have eight hours to get it there.</p>
+<div class="actions"><a href="#decision" class="button gold"><svg><use href="#branch"/></svg>Choose a warehouse</a><a class="button clear" href="AOG-Warehouse-Selection.pdf" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Read the paper</a></div>
+</div></div></div>
+<main>
+<section class="highlights" aria-label="Simulation highlights"><div class="wrap"><dl>
+<div><dt>Simulated AOG orders</dt><dd>1,200</dd></div>
+<div><dt>Dispatch strategies</dt><dd>4</dd></div>
+<div><dt>On-time delivery</dt><dd>64.25% <span>to</span> 73.75%</dd></div>
+<div><dt>Average time saved per order</dt><dd>71.1 min</dd></div></dl>
+<p>Simulated results comparing the nearest warehouse with flight-aware selection and a shorter warehouse queue.</p></div></section>
+<section id="decision"><div class="wrap">
+<div class="kicker"><div class="eyebrow">Simulated order F0010</div><span class="time"><svg><use href="#watch"/></svg>Delivery deadline &nbsp;<b>8 hours</b></span></div>
+<h2>Where would you ship from?</h2>
+<p>Choose a warehouse to see how cargo cutoffs and space on the flight affect delivery.</p>
+<div id="choices" role="group" aria-label="Choose a warehouse"></div>
+<div id="replay" hidden><div class="verdict"><div><div id="status" role="status"></div><p id="reason"></p></div><button id="reset">Try again</button></div>
+<div class="key"><span>Handling</span><span>Waiting for departure</span><span>Flight</span><span>Final delivery</span></div>
+<div id="chart"></div>
+<small>Elapsed time from order release to customer receipt. The dashed line marks the eight-hour deadline.</small>
+</div>
+</div></section>
+<section id="results"><div class="wrap">
+<div class="eyebrow">Simulation results</div>
+<h2>What changed across 1,200 orders?</h2><p>Each strategy handled the same orders. Compare the speed of delivery, the customer deadline and the carrier’s cargo cutoff.</p>
+<div class="metrics" role="group" aria-label="Choose a metric"><button aria-pressed="true">Delivery time</button><button aria-pressed="false">On-time delivery</button><button aria-pressed="false">Missed cutoffs</button></div>
+<div class="resultsGrid"><div id="comparison"></div><div class="take" aria-live="polite"><strong id="number"></strong><p id="conclusion"></p></div></div>
+<details><summary>How the four strategies work</summary><p>The baseline ships from the nearest warehouse with eligible stock. The flight-aware strategy uses a separate history of handling times to estimate when each route will deliver, including the risk of missing a flight. It requires cargo space and a cutoff at least 90 minutes after release.</p><p>The shorter-queue strategy keeps the nearest warehouse and reduces waiting before picking by up to ten minutes. The combined strategy uses both changes.</p></details>
+</div></section>
+<section id="research"><div class="wrap paper">
+<div><div class="eyebrow">Working paper &nbsp; / &nbsp; December 2026</div>
+<h2>Is the nearest warehouse the fastest?</h2><p>Jayanand Mathad &nbsp;·&nbsp; Lean Six Sigma DMAIC study</p>
+<p>The combined strategy was faster on average, yet 74 orders took longer and four became late. The paper examines these exceptions and proposes a field trial.</p>
+<div class="actions"><a class="button dark" href="AOG-Warehouse-Selection.pdf" download><svg><use href="#download"/></svg>Download PDF</a><a class="inline" href="AOG-Warehouse-Selection.pdf" target="_blank" rel="noopener">Read online</a></div></div>
+<a href="AOG-Warehouse-Selection.pdf" target="_blank" rel="noopener" class="coverpage" aria-label="Read the ten-page paper"><img src="paper.png" loading="lazy" alt="First page of AOG Warehouse Selection"></a></div></section>
+</main><footer><div class="wrap"><b>Jayanand Mathad &nbsp;·&nbsp; Hamburg, Germany</b><span>All data are simulated. The study measures part delivery, not aircraft downtime.</span></div></footer>
+<script src="study.js"></script>
+</body></html>
